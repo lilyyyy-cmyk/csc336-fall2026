@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <script src="https://cdn.jsdelivr.net/npm/p5@2.3.3/lib/p5.min.js"></script> <!--sourced to p5 library-->
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.1/dist/chart.umd.min.js"></script> <!--sourced to chart library-->
+        <script src="./script.js" defer></script>
+        <script src="./sketch.js" defer></script>
+        <script src="./functions.js" defer></script>
+        <script src="./classes.js" defer></script>
+        <script src="../server.js" defer></script>
+        <link rel="stylesheet" href="./style.css">
+    </head>
+    <body>
+        <main>
+            <header>
+                <h1>_(°︿°)_ Frog Weather Station _(°︿°)_</h1>
+            </header>
+            <div id="encapsulation">
+                <div id="p5Sketch"></div>
+                <div id="weatherEncap">
+                    <div id="weatherApiData"></div>
+                    <div id="weatherApiGraph">
+                        <canvas id="weatherChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </body>
+</html>
