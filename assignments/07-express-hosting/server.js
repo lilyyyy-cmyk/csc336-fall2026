@@ -11,7 +11,7 @@ app.listen(port, () => {
 });
 
 app.get("/frog", (req, res) => {
-  console.log(`${req} on server`);
+  console.log("request on server", req);
 
   let frogInfo = {
     message: `A frog is any member of a diverse and largely semiaquatic group of short-bodied, tailless amphibian vertebrates composing the order Anura[1] (coming from the Ancient Greek ἀνούρα, literally 'without tail'). Frog species with rough skin texture due to wart-like parotoid glands tend to be called toads, but the distinction between frogs and toads is informal and purely cosmetic, and does not reflect taxonomy or evolutionary history.
