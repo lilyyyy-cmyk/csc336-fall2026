@@ -1,19 +1,19 @@
-import express from "express";
+import express from "express"; //imports express module from express
 
-const app = express();
-const port = process.env.PORT || 3000;
+const app = express(); //variable that holds the express app
+const port = process.env.PORT || 3000; //port variable that holds the environment
 
-app.use(express.static("public"));
-app.use(express.json());
+app.use(express.static("public")); //serves the files 
+app.use(express.json()); //parses data 
 
-app.listen(port, () => {
-  console.log(`server started on port: ${port}`);
+app.listen(port, () => { //"listens" for the server
+  console.log(`server started on port: ${port}`); //uploading port to console
 });
 
-app.get("/frog", (req, res) => {
-  console.log("request on server", req);
+app.get("/frog", (req, res) => { //getting a route
+  console.log("request on server", req); //uploading req to console
 
-  let frogInfo = {
+  let frogInfo = { //frog info from wikipedia
     message: `A frog is any member of a diverse and largely semiaquatic group of short-bodied, tailless amphibian vertebrates composing the order Anura[1] (coming from the Ancient Greek ἀνούρα, literally 'without tail'). Frog species with rough skin texture due to wart-like parotoid glands tend to be called toads, but the distinction between frogs and toads is informal and purely cosmetic, and does not reflect taxonomy or evolutionary history.
 
 Frogs are widely distributed, ranging from the tropics to subarctic regions, but the greatest concentration of species diversity is in tropical rainforest and associated wetlands. They account for around 88% of extant amphibian species, and are one of the five most diverse vertebrate orders. The oldest fossil "proto-frog" Triadobatrachus is known from the Early Triassic of Madagascar (250 million years ago), but molecular clock dating suggests their divergence from other amphibians may extend further back to the Permian, 265 million years ago.
@@ -24,5 +24,5 @@ Frogs typically spawn their eggs in bodies of water. The eggs then hatch into fu
 
 Frogs (especially their muscular hindlimbs) are eaten by humans as food in many cuisines, and also have many cultural roles in literature, symbolism and religion. They are environmental bellwethers, with declines in frog populations considered early warning signs of environmental degradation. Global frog populations and diversities have declined significantly since the 1950s. More than one third of species are considered to be threatened with extinction, and over 120 are believed to have become extinct since the 1980s. Frog malformations are on the rise as an emerging fungal disease, chytridiomycosis, has spread around the world. Conservation biologists are working to solve these problems.`,
   };
-  res.json(frogInfo);
+  res.json(frogInfo); //parsing info
 });
