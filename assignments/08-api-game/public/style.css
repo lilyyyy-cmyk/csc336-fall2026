@@ -1,0 +1,79 @@
+@font-face {
+    font-family: "GrapeSoda";
+    src: url("./fonts/GrapeSoda.ttf") format("trueType");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "KiwiSoda";
+    src: url("./fonts/KiwiSoda.ttf") format("trueType");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+html {
+    background-color: hsl(0, 0%, 0%);
+}
+
+.headers {
+    font-family: "GrapeSoda";
+    text-align: center;
+    color: hsl(0, 0%, 100%);
+}
+
+h1 {
+    font-size: 50px;
+}
+
+.main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+section {
+    font-family: "KiwiSoda";
+    width: fit-content;
+    padding: 10px;
+    margin: 10px;
+}
+
+#hnkGems img {
+    width: 120px;
+}
+
+/* #button:hover {
+    color: hsl(0, 0%, 0%);
+} */
+
+#button {
+    display: flex;
+    justify-content: center;
+}
+
+#mode1, 
+#mode2 {
+    display: grid;
+    font-family: "KiwiSoda";
+    grid-template-columns: auto auto auto;
+    color: hsl(0, 0%, 100%);
+    border: 2px solid hsl(0, 0%, 100%);
+    border-radius: 10px;
+    text-align: center;
+}
+
+#mode1:hover,
+#mode2:hover {
+    color: hsl(0, 0%, 0%);
+}
+
+#mode1:hover {
+    background-color: hsl(188, 55%, 51%);
+}
+
+#mode2:hover {
+    background-color: hsl(0, 85%, 34%);
+}
