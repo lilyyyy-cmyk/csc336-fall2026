@@ -17,12 +17,22 @@ console.log("Connected to MongoDB");
 // Neither has to exist yet: Mongo creates them the first time we insert.
 let database = client.db("hnk-game");
 let gems = database.collection("gems");
-await gems.insertOne({text: "phosphophyllite"});
-app.post("/gems", async (req, res) => {
-    let newGem = {
-        text: req.body.gemText
+// await gems.insertOne({text: "phosphophyllite"});
+
+app.get("/gems", async (req, res) => {
+    try {
+        let response = await fetch("https://gemfyi.com/api/v1/gems");
+        let data = await response.json();
+        res.json(data);
     }
-    await gems.insertOne(newGem);
-})
+
+    catch (err) {
+        console.error(err);
+    }
+});
+
+app.get("/gems/{slug}", () => {
+
+});
 
 app.listen(port);

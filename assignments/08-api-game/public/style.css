@@ -28,7 +28,8 @@ h1 {
     font-size: 50px;
 }
 
-.main {
+.main,
+.secondMain {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -41,39 +42,50 @@ section {
     margin: 10px;
 }
 
-#hnkGems img {
+#hnkGems img,
+#moreGems img {
     width: 120px;
 }
 
-/* #button:hover {
-    color: hsl(0, 0%, 0%);
-} */
-
-#button {
+#button,
+#second {
     display: flex;
     justify-content: center;
 }
 
-#mode1, 
-#mode2 {
+/* #button3 {
+    justify-content: center;
+} */
+
+#button1, 
+#button2,
+#button3 {
     display: grid;
     font-family: "KiwiSoda";
     grid-template-columns: auto auto auto;
+    background-color: hsl(0, 0%, 0%);
     color: hsl(0, 0%, 100%);
     border: 2px solid hsl(0, 0%, 100%);
-    border-radius: 10px;
+    border-radius: 5px;
     text-align: center;
+    font-size: medium;
+    padding: 10px;
 }
 
-#mode1:hover,
-#mode2:hover {
+#button1:hover,
+#button2:hover,
+#button3:hover {
     color: hsl(0, 0%, 0%);
 }
 
-#mode1:hover {
+#button1:hover {
     background-color: hsl(188, 55%, 51%);
 }
 
-#mode2:hover {
+#button2:hover {
     background-color: hsl(0, 85%, 34%);
+}
+
+#button3:hover {
+    background-color: hsl(60, 92%, 49%);
 }
