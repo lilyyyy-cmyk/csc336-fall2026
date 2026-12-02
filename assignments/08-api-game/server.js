@@ -30,7 +30,7 @@ app.get("/birds", async (req, res) => {
         .filter((bird) => bird.default_photo)
         .map((bird) => ({
             name: bird.preferred_common_name || bird.name,
-            img: bird.default_photo.medium_url,
+            img: bird.default_photo.url,
             attr: bird.default_photo.attribution
         }))
         .slice(0, num);

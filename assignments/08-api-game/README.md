@@ -1,2 +1,2 @@
 <!-- link to render.com  -->
-https://houseki-no-kuni-game.onrender.com/
+https://bird-game-gmpq.onrender.com/
