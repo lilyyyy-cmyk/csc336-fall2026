@@ -29,6 +29,7 @@ const getBirdImgsTop = async (num) => {
 
     birdData.forEach((bird) => {
         let birdImgs = document.createElement("img");
+        birdImgs.id = "topImgs";
         birdImgs.src = bird.img;
         birdImgs.alt = bird.name;
 
@@ -42,6 +43,7 @@ const getBirdImgsBottom = async (num) => {
 
     birdData.forEach((bird) => {
         let birdImgs = document.createElement("img");
+        birdImgs.id = "bottomImgs";
         birdImgs.src = bird.img;
         birdImgs.alt = bird.name;
 

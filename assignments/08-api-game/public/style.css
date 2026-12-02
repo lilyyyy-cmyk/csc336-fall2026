@@ -42,8 +42,8 @@ section {
     margin: 10px;
 }
 
-#topBirds img,
-#bottomBirds img {
+#topImgs img,
+#bottomImgs img {
     width: 120px;
     margin: 10px;
     padding: 10px;

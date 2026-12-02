@@ -33,7 +33,7 @@ app.get("/birds", async (req, res) => {
             img: bird.default_photo.url,
             attr: bird.default_photo.attribution
         }))
-        .sort(() => {Math.random() - 0.5})
+        .sort(() => Math.random() - 0.5)
         .slice(0, num);
 
         res.json(birdData);
