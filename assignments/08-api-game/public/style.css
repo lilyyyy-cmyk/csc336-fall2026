@@ -45,6 +45,7 @@ section {
 #topBirds img,
 #bottomBirds img {
     width: 120px;
+    margin: 10px;
 }
 
 #button,
