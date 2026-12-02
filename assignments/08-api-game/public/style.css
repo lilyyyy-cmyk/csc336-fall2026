@@ -42,11 +42,15 @@ section {
     margin: 10px;
 }
 
+#birdTop,
+#birdBottom {
+    display: flex;
+    gap: 10px;
+}
+
 #topImgs img,
 #bottomImgs img {
-    width: 120px;
     margin: 10px;
-    padding: 10px;
 }
 
 #button,
