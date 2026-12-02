@@ -1,3 +1,5 @@
+import dns from "node:dns";
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
 import "dotenv/config";
 import express from "express";
 import { MongoClient, ObjectId } from "mongodb";
@@ -31,6 +33,7 @@ app.get("/birds", async (req, res) => {
         .map((bird) => ({
             name: bird.preferred_common_name || bird.name,
             img: bird.default_photo.url,
+            big: bird.default_photo.medium_url,
             attr: bird.default_photo.attribution
         }))
         .sort(() => Math.random() - 0.5)
@@ -45,4 +48,6 @@ app.get("/birds", async (req, res) => {
     }
 });
 
-app.listen(port);
+app.listen(port, () => {
+    console.log(`${port}`);
+});
