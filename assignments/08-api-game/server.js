@@ -24,7 +24,7 @@ app.get("/birds", async (req, res) => {
         let response = await fetch("https://api.inaturalist.org/v1/taxa?taxon_id=3&rank=species&per_page=60");
         let data = await response.json();
 
-        let num = Number(req.query.num) || 15;
+        let num = Number(req.query.num);
 
         let birdData = data.results
         .filter((bird) => bird.default_photo)
@@ -33,6 +33,7 @@ app.get("/birds", async (req, res) => {
             img: bird.default_photo.url,
             attr: bird.default_photo.attribution
         }))
+        .sort(() => {Math.random() - 0.5})
         .slice(0, num);
 
         res.json(birdData);

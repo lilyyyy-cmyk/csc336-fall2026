@@ -23,7 +23,7 @@ bottomBirds.id = "birdBottom";
 start.append(bottomBirds);
 
 //homepage logic
-const getBirdImgs = async (num) => {
+const getBirdImgsTop = async (num) => {
     const response = await fetch(`/birds?num=${num}`);
     let birdData = await response.json();
 
@@ -36,10 +36,24 @@ const getBirdImgs = async (num) => {
     });
 }
 
+const getBirdImgsBottom = async (num) => {
+    const response = await fetch(`/birds?num=${num}`);
+    let birdData = await response.json();
+
+    birdData.forEach((bird) => {
+        let birdImgs = document.createElement("img");
+        birdImgs.src = bird.img;
+        birdImgs.alt = bird.name;
+
+        bottomBirds.appendChild(birdImgs);
+    });
+}
+
 mode1Button.addEventListener("click", (e) => {
     e.preventDefault();
 
     window.location.href = "./mode1.html"; //I was very unsure of how to do this, I used claude for this line
 });
 
-getBirdImgs(15);
+getBirdImgsTop(15);
+getBirdImgsBottom(15);
