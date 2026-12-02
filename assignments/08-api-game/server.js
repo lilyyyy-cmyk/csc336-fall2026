@@ -15,24 +15,33 @@ console.log("Connected to MongoDB");
 
 // A database holds collections. A collection holds documents (just objects).
 // Neither has to exist yet: Mongo creates them the first time we insert.
-let database = client.db("hnk-game");
-let gems = database.collection("gems");
-// await gems.insertOne({text: "phosphophyllite"});
+let database = client.db("bird-game");
+let birds = database.collection("birds");
+// await birds.insertOne({text: "green heron's are cool"});
 
-app.get("/gems", async (req, res) => {
+app.get("/birds", async (req, res) => {
     try {
-        let response = await fetch("https://gemfyi.com/api/v1/gems");
+        let response = await fetch("https://api.inaturalist.org/v1/taxa?taxon_id=3&rank=species&per_page=60");
         let data = await response.json();
-        res.json(data);
+
+        let num = Number(req.query.num) || 15;
+
+        let birdData = data.results
+        .filter((bird) => bird.default_photo)
+        .map((bird) => ({
+            name: bird.preferred_common_name || bird.name,
+            img: bird.default_photo.medium_url,
+            attr: bird.default_photo.attribution
+        }))
+        .slice(0, num);
+
+        res.json(birdData);
     }
 
     catch (err) {
         console.error(err);
+        res.status(500).json({ error: "failed to fetch bird data" });
     }
-});
-
-app.get("/gems/{slug}", () => {
-
 });
 
 app.listen(port);
