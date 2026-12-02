@@ -80,7 +80,7 @@ section {
 #button1, 
 #button2,
 #button3,
-#guessButton {
+.guessButton {
     /* display: grid; */
     font-family: "KiwiSoda";
     /* grid-template-columns: auto auto auto; */
@@ -96,7 +96,7 @@ section {
 #button1:hover,
 #button2:hover,
 #button3:hover,
-#guessButton:hover {
+.guessButton:hover {
     color: hsl(0, 0%, 0%);
 }
 
@@ -112,6 +112,6 @@ section {
     background-color: hsl(60, 92%, 49%);
 }
 
-#guessButton:hover {
+.guessButton:hover {
     background-color: hsl(124, 73%, 43%);
 }
