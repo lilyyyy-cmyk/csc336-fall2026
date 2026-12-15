@@ -74,7 +74,7 @@ app.get("/api/envelopes", async (req, res) => {
     
         return {
             _id: envelope._id,
-            common: country.names.common,
+            common: country.common,
             capitals: country.capitals,
             region: country.region,
             calling_codes: country.calling_codes,
