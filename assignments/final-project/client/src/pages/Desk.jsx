@@ -3,7 +3,7 @@ import "./Desk.css"
 import desk from "../assets/mailRoom-Backdrop.png"
 import { DndContext } from "@dnd-kit/core";
 import Envelope from "./components/Envelope.jsx";
-import Slot from "../components/Slot.jsx";
+import Slot from "./components/Slot.jsx";
 
 function Desk() {
     const [countries, setCountries] = useState([]);
