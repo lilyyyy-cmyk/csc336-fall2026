@@ -18,7 +18,8 @@ html {
     background-color: hsl(0, 0%, 0%);
 }
 
-.headers {
+.headers,
+.scoreForm {
     font-family: "GrapeSoda";
     text-align: center;
     color: hsl(0, 0%, 100%);
@@ -35,7 +36,8 @@ h1 {
     align-items: center;
 }
 
-section {
+section,
+#scoreInput {
     font-family: "KiwiSoda";
     width: fit-content;
     padding: 10px;
@@ -80,7 +82,8 @@ section {
 #button1, 
 #button2,
 #button3,
-.guessButton {
+.guessButton,
+button {
     /* display: grid; */
     font-family: "KiwiSoda";
     /* grid-template-columns: auto auto auto; */

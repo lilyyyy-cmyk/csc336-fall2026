@@ -19,7 +19,7 @@ console.log("Connected to MongoDB");
 // Neither has to exist yet: Mongo creates them the first time we insert.
 let database = client.db("bird-game");
 let birds = database.collection("birds");
-await birds.insertOne({text: "green heron's are cool"}); //inserted into mongodb collection
+// await birds.insertOne({text: "green heron's are cool"}); //inserted into mongodb collection
 
 app.get("/birds", async (req, res) => {
     try {
@@ -48,12 +48,14 @@ app.get("/birds", async (req, res) => {
     }
 });
 
-// app.post("/birds", async (req, res) => { //something i may add in later
-//     let guess = req.body;
-//     await birds.insertOne(guess);
+app.post("/birds", async (req, res) => { //something i may add in later
+    let inputData = {
+        text: req.body.score
+    };
+    await birds.insertOne(inputData);
 
-//     res.json(guess)
-// })
+    res.json({ message: `Added: ${inputData.score}`});
+})
 
 app.listen(port, () => { 
     console.log(`${port}`);

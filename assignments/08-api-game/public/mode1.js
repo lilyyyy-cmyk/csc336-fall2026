@@ -1,5 +1,7 @@
 //mode1 page structure
 const secondStart = document.querySelector(".secondMain"); //entire mode1 page
+const scoreForm = document.querySelector(".scoreForm");
+const scoreInput = document.querySelector("#scoreInput");
 
 const secondHolder = document.createElement("section");
 secondHolder.id = "second";
@@ -22,6 +24,7 @@ scoreSection.append(answerText);
 
 const imgSection = document.createElement("section");
 imgSection.id = "imgSect";
+// imgSection.append(scoreForm, scoreInput);
 secondStart.append(imgSection);
 
 const thirdHolder = document.createElement("section");
@@ -35,6 +38,25 @@ homeButton.addEventListener("click", (e) => {
     window.location.href = "./index.html"
 });
 
+const leaderBird = async () => {
+    imgSection.append(scoreForm, scoreInput);
+    scoreForm.innerHTML = "Send to LeaderBird";
+    scoreForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        let leaderBirdData = {
+            score: scoreInput.value
+        }
+
+        await fetch("/birds", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify(leaderBirdData)
+        });
+    })
+    // scoreInput.innerHTML = "";
+}
+
 let score = 0; //define score outside of function lest it change after every answer pressed
 scoreText.textContent = `Score: ${score}`;
 
@@ -42,7 +64,7 @@ const getBirdImgsGuess = async () => {
     imgSection.innerHTML = ""; //these two lines clear these sections of contents
     thirdHolder.innerHTML = "";
 
-    const response = await fetch(`/birds?num=4`); //query added, for four buttons
+    const response = await fetch("/birds?num=4"); //query added, for four buttons
     let birdData = await response.json();
 
     let correct = birdData[0]; //0 index is always the right answer
@@ -71,6 +93,9 @@ const getBirdImgsGuess = async () => {
 
                 if (score === 5) { //you win if you guess 5 in a row correct
                     answerText.textContent = "YOU WIN!!!!!";
+                    setTimeout(getBirdImgsGuess, 1500);
+                    scoreInput.innerHTML = "";
+                    leaderBird();
                     return;
                 }
                 answerText.textContent = "Correct!";
