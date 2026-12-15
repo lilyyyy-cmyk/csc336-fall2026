@@ -2,6 +2,8 @@ import { useState, useEffect } from "react"
 import "./Desk.css"
 import desk from "../assets/mailRoom-Backdrop.png"
 import { DndContext } from "@dnd-kit/core";
+import Envelope from "./components/Envelope.jsx";
+import Slot from "../components/Slot.jsx";
 
 function Desk() {
     const [countries, setCountries] = useState([]);
@@ -31,7 +33,7 @@ function Desk() {
         const envelopeId = event.active.id;
         const countryCode = event.over.id;
 
-        const res = await fetch(`/api/envelope/${envelopeId}/sort`, {
+        const res = await fetch(`/api/envelopes/${envelopeId}/sort`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ countryCode: countryCode}),
@@ -50,26 +52,17 @@ function Desk() {
     <>
         <DndContext onDragEnd={handleDragEnd}>
             <div className="scene" style={{ backgroundImage: `url(${desk})` }}>
-                <h1>Desk</h1>
-                <p>{message}</p>
+                <h3>{message}</h3>
 
                 <div className="slots">
                     {countries.map((country) => (
-                        <div className="slot" key={country.code}>
-                            <img src="{country.flag}" width="60" />
-                        </div>
+                        <Slot key={country.code} country={country} />
                     ))}
                 </div>
 
                 <div className="pile">
-                    {envelopes.map((envelope) => (
-                        <div className="envelope" key={envelope._id}>
-                            <b>{envelope.common}</b>
-                            <div>Capital: {JSON.stringify(envelope.capitals)}</div>
-                            <div>Region: {envelope.region}</div>
-                            <div>Calling Code: {JSON.stringify(envelope.calling_codes)}</div>
-                            <div>Languages: {JSON.stringify(envelope.languages)}</div>
-                        </div>
+                    {envelopes.slice(0, 3).map((envelope) => (
+                        <Envelope key={envelope._id} envelope={envelope} />
                     ))}
                 </div>
             </div>

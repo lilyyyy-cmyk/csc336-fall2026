@@ -52,9 +52,13 @@
     position: absolute;
     top: 30%;
     left: 10%;
-    width: 80px;
+    width: 80%;
     height: 55%;
     overflow: hidden;
     font-family: "KiwiSoda";
     font-size: 12px;
+}
+
+h3 {
+    font-family: "KiwiSoda";
 }

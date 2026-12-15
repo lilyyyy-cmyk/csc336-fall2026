@@ -10,14 +10,10 @@ function App() {
       <div>
         <nav>
           <Link to="/">Desk</Link>
-          <Link to="/stats">Stats</Link>
-          <Link to="/archive">Archive</Link>
         </nav>
 
         <Routes>
           <Route path="/" element={<Desk />} />
-          <Route path="/stats" element={<Stats />} />
-          <Route path="/archive" element={<Archive />} />
         </Routes>
       </div>
     </>

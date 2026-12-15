@@ -33,11 +33,11 @@ const loadCountries = async () => {
     const list = data.data.objects.map((country) => ({
         code: country.codes.alpha_2,
         common: country.names.common,
-        capitals: country.capitals,
-        flag: country.flag.url_svg,
+        capitals: country.capitals.map((c) => c.name),
+        flag: country.flag.url_png,
         region: country.region,
         calling_codes: country.calling_codes,
-        languages: country.languages
+        languages: country.languages.map((l) => l.name)
     }));
 
     await countries.insertMany(list);

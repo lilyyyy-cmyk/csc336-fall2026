@@ -10,7 +10,9 @@ const Slot = ({ country }) => {
 
     return (
         <div className={className} ref={setNodeRef}>
-            <img src="{country.flag}" width="60" />
+            <img src={country.flag} width="60" />
         </div>
     );
 }
+
+export default Slot

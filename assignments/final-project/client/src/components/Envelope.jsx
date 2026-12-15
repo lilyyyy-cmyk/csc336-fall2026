@@ -1,5 +1,5 @@
 import { useDraggable } from "@dnd-kit/core"
-import envelope from "../assets/envelope.png"
+import envelopeImg from "../assets/envelope.png"
 
 const Envelope = ({ envelope }) => {
     const { attributes, listeners, setNodeRef, transform } = useDraggable({
@@ -20,13 +20,14 @@ const Envelope = ({ envelope }) => {
                 {...listeners}
                 {...attributes}>
                 
-                <img className="envelopeArt" src={envelope} draggable="false" />
+                <img className="envelopeArt" src={envelopeImg} draggable="false" />
                 
                 <div className="envelopeText">
                     <b>{envelope.common}</b>
-                    <div>Capital: {JSON.stringify(envelope.capitals)}</div>
+                    <div>Capital: {envelope.capitals.join(", ")}</div>
                     <div>Region: {envelope.region}</div>
-                    <div>Languages: {JSON.stringify(envelope.languages)}</div>
+                    <div>Calling Code: +{envelope.calling_codes.join(", +")}</div>
+                    <div>Languages: {envelope.languages.join(", ")}</div>
                 </div>
             </div>
         </>
