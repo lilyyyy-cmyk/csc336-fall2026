@@ -8,7 +8,7 @@ let app = express();
 let key = process.env.RESTCOUNTRIES_KEY;
 let port = process.env.PORT || 3000;
 
-app.use(express.static("../client/public"));
+app.use(express.static("public"));
 app.use(express.json());
 
 let client = new MongoClient(process.env.MONGODB_URI);
