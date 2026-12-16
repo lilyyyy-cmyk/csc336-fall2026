@@ -12,11 +12,13 @@
     aspect-ratio: 16 / 9;
     background-size: 100% 100%;
     image-rendering: pixelated;
+    justify-content: center;
 }
 
 .slots {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
 }
 
 .slot {
@@ -24,12 +26,12 @@
     background: white;
     padding: 4px;
     margin: 4px;
-
 }
 
 .slot img {
     width: 110px;
     display: block;
+    /* width: fit-content; */
 }
 
 .slot.over {
@@ -37,8 +39,12 @@
 }
 
 .pile {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 20%;
     display: flex;
-    flex-wrap: wrap;
+    justify-content: center;
 }
 
 .envelope {
@@ -56,16 +62,24 @@
 
 .envelopeText {
     position: absolute;
-    top: 30%;
-    right: 10%;
-    width: 80%;
-    height: 55%;
+    top: 7%;
+    right: 11%;
+    width: 67%;
+    height: 80%;
     overflow: hidden; /*hides content that doesn't fit*/
     font-family: "KiwiSoda";
     font-size: 14px;
+    line-height: 1.75;
+    color:darkred;
+}
+
+b {
+    font-size: 18px;
 }
 
 h3 {
     font-family: "KiwiSoda";
-    align-content: center;
+    font-size: 30px;
+    text-align: center;
+    color:hsl(0, 14%, 32%);
 }

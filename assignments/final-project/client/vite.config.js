@@ -4,10 +4,15 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+    server: {
+    proxy: {
+      "/api": "http://localhost:3000",
+    },
   build: {
     // Where to put the built files: up one folder, then into server/public
     outDir: "../server/public",
     // Delete the old build before writing the new one
     emptyOutDir: true,
-  },
-})
+    },
+  }
+});

@@ -30,7 +30,7 @@ const loadCountries = async () => { //gets the countries from the api
     
     const data = await response.json();
 
-    const list = data.data.objects.map((country) => ({ //mapping to the specific data
+    const list = data.data.objects.filter((country) => country.flag.url_png).map((country) => ({ //mapping to the specific data
         code: country.codes.alpha_2,
         common: country.names.common,
         capitals: country.capitals.map((c) => c.name), //need to map to get specific names
@@ -62,7 +62,7 @@ await fillEnvelopes();
 
 app.get("/api/countries", async (req, res) => { //endpoint
     const list = await countries.find().toArray();
-    res.json(list); //jsonifies the data
+    res.json(list.sort(() => Math.random() - 0.5)); //jsonifies the data and randomizes the countries
 });
 
 app.get("/api/envelopes", async (req, res) => { //endpoint
@@ -82,7 +82,7 @@ app.get("/api/envelopes", async (req, res) => { //endpoint
         };
     });
 
-    res.json(result); 
+    res.json(result.sort(() => Math.random() - 0.5)); //randomizes envelopes
 });
 
 app.post("/api/envelopes/:id/sort", async (req, res) => {
@@ -98,6 +98,8 @@ app.post("/api/envelopes/:id/sort", async (req, res) => {
 
     res.json({ correct: correct });
 });
+
+
 
 app.listen(port, () => { 
     console.log(`${port}`);

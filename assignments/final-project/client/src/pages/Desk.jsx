@@ -2,8 +2,8 @@ import { useState, useEffect } from "react" //react imports
 import "./Desk.css"
 import desk from "../assets/mailRoom-Backdrop.png" //imports mail room drawing
 import { DndContext } from "@dnd-kit/core"; //dnd library import
-import Envelope from "./components/Envelope.jsx"; //exported envelope function
-import Slot from "./components/Slot.jsx"; //exported slot function
+import Envelope from "../components/envelope.jsx"; //exported envelope function
+import Slot from "../components/Slot.jsx"; //exported slot function
 
 function Desk() {
     const [countries, setCountries] = useState([]);
@@ -48,11 +48,14 @@ function Desk() {
         }
     }
 
+
+
     return (
     <>
         <DndContext onDragEnd={handleDragEnd}> {/*drag ends*/}
             <div className="scene" style={{ backgroundImage: `url(${desk})` }}> {/*creates background from drawing*/}
                 <h3>{message}</h3> {/*shows setMessage() message*/}
+
 
                 <div className="slots">
                     {countries.map((country) => ( //iterates through countries, maps to slots with code
