@@ -51,7 +51,7 @@
 .envelopeArt {
     width: 100%;
     display: block;
-    image-rendering: pixelated;
+    image-rendering: pixelated; /*renders my drawing as pixelated*/
 }
 
 .envelopeText {
@@ -60,11 +60,12 @@
     right: 10%;
     width: 80%;
     height: 55%;
-    overflow: hidden;
+    overflow: hidden; /*hides content that doesn't fit*/
     font-family: "KiwiSoda";
     font-size: 14px;
 }
 
 h3 {
     font-family: "KiwiSoda";
+    align-content: center;
 }

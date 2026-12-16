@@ -7,4 +7,4 @@ const response = await fetch(
   { headers: { 'Authorization': `Bearer ${key}` } }
 );
 const data = await response.json();
-console.log(data.data.objects);
+console.log(data.data.objects); //test for running api with key

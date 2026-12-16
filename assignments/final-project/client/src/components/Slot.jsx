@@ -1,7 +1,7 @@
-import { useDroppable } from "@dnd-kit/core"
+import { useDroppable } from "@dnd-kit/core" //allow for use of useDroppable()
 
 const Slot = ({ country }) => {
-    const { setNodeRef, isOver } = useDroppable({ id: country.code });
+    const { setNodeRef, isOver } = useDroppable({ id: country.code }); //needed for useDroppable(), country code is the slot
 
     let className = "slot";
     if (isOver) {
@@ -10,7 +10,7 @@ const Slot = ({ country }) => {
 
     return (
         <div className={className} ref={setNodeRef}>
-            <img src={country.flag} width="60" />
+            <img src={country.flag} width="60" /> {/*flag is shown*/}
         </div>
     );
 }

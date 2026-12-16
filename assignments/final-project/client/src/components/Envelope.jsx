@@ -1,14 +1,14 @@
-import { useDraggable } from "@dnd-kit/core"
-import envelopeImg from "../assets/envelope.png"
+import { useDraggable } from "@dnd-kit/core" //dnd library addition
+import envelopeImg from "../assets/envelope.png" //use envelope drawing
 
 const Envelope = ({ envelope }) => {
-    const { attributes, listeners, setNodeRef, transform } = useDraggable({
-        id: envelope._id,
+    const { attributes, listeners, setNodeRef, transform } = useDraggable({ //in order to be draggable
+        id: envelope._id, //the envelopes 
     });
 
     let move = {};
     if (transform) {
-        move = { transform: `translate(${transform.x}px, ${transform.y}px)` };
+        move = { transform: `translate(${transform.x}px, ${transform.y}px)` }; //moving x and y
     }
 
     return (
@@ -18,11 +18,11 @@ const Envelope = ({ envelope }) => {
                 ref={setNodeRef}
                 style={move}
                 {...listeners}
-                {...attributes}>
+                {...attributes}> {/*needed for useDraggable()*/}
                 
-                <img className="envelopeArt" src={envelopeImg} draggable="false" />
+                <img className="envelopeArt" src={envelopeImg} draggable="false" /> {/*adding img source*/}
                 
-                <div className="envelopeText">
+                <div className="envelopeText"> {/*what shows up on the envelope as text*/}
                     <b>{envelope.common}</b>
                     <div>Capital: {envelope.capitals.join(", ")}</div>
                     <div>Region: {envelope.region}</div>

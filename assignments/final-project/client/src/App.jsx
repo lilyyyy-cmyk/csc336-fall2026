@@ -1,7 +1,7 @@
-import { Routes, Route, Link } from "react-router-dom";
-import Desk from "./pages/Desk.jsx";
-import Stats from "./pages/Stats.jsx";
-import Archive from "./pages/Archive.jsx";
+import { Routes, Route, Link } from "react-router-dom"; //react router imports
+import Desk from "./pages/Desk.jsx"; //imported exported function
+//import Stats from "./pages/Stats.jsx";
+//import Archive from "./pages/Archive.jsx"; these are unused
 
 function App() {
 
@@ -9,7 +9,7 @@ function App() {
     <>
       <div>
         <nav>
-          <Link to="/">Desk</Link>
+          <Link to="/">Desk</Link> {/*link to desk page*/}
         </nav>
 
         <Routes>
@@ -20,4 +20,4 @@ function App() {
   )
 }
 
-export default App
+export default App //export function
